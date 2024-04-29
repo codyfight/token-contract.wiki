@@ -4,8 +4,8 @@
 
 Visit the official [Codyfight website](https://codyfight.com) for more information.
 
-- Official [White Paper](https://codyfight.gitbook.io/white-paper/tokenomics/codyfight-token-ctok)
-- Repository: [Codyfight Token Contract](https://github.com/codyfight/token-contract)
-- [Polygon Mumbai - Testnet](https://mumbai.polygonscan.com/token/0x8f3ae4de8be5a00841cbef7163f9918250f0e9b6)
-- Arbitrum One - Mainnet (Coming Soon)
-- Audit Report (Coming Soon)
+- [Wiki](https://github.com/codyfight/token-contract/wiki)
+- [Repository](https://github.com/codyfight/token-contract)
+- [White Paper](https://codyfight.gitbook.io/white-paper/tokenomics/codyfight-token-ctok)
+- [Arbitrum One](https://arbiscan.io/token/0xa586b3b80d7e3e8d439e25fbc16bc5bcee3e2c85)
+- [Hacken Audit](https://hacken.io/audits/codyfight)
