@@ -1,5 +1,3 @@
-# Codyfight Utility $CGAZ - Project Documentation
-
 Visit the official [Codyfight website](https://codyfight.com) for more information.
 
 - Official [White Paper](https://codyfight.gitbook.io/white-paper)
