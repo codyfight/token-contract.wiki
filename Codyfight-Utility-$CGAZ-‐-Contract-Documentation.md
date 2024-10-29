@@ -1,8 +1,14 @@
 ## CodyfightGaz
 
-This contract allows minting and burning but disables transfers and approvals. Only the owner can mint new tokens.
+This contract allows minting and burning but disables transfers and approvals. Only addresses with the MINTER_ROLE can mint new tokens.
 
 _CGAZ is a utility token that follows the ERC20 standard from OpenZeppelin._
+
+### MINTER_ROLE
+
+```solidity
+bytes32 MINTER_ROLE
+```
 
 ### constructor
 
@@ -18,7 +24,7 @@ _Constructor function._
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| owner | address | The address to be set as the owner of the contract. |
+| owner | address | The address to be set as the admin of the contract. |
 
 ### mint
 
@@ -26,7 +32,7 @@ _Constructor function._
 function mint(address to, uint256 amount) public
 ```
 
-This function allows the owner to mint tokens to a specific address.
+This function allows an address with the MINTER_ROLE to mint tokens to a specific address.
 
 _Function to mint new tokens._
 
@@ -43,7 +49,7 @@ _Function to mint new tokens._
 function batchMint(address[] to, uint256[] amount) external
 ```
 
-This function allows the owner to mint tokens to multiple addresses.
+This function allows an address with the MINTER_ROLE to mint tokens to multiple addresses.
 
 _Function to batch mint new tokens._
 
@@ -53,24 +59,6 @@ _Function to batch mint new tokens._
 | ---- | ---- | ----------- |
 | to | address[] | An array of addresses that will receive the newly minted tokens. |
 | amount | uint256[] | An array of amounts of tokens to be minted. |
-
-### burnFrom
-
-```solidity
-function burnFrom(address from, uint256 amount) public
-```
-
-This function allows the owner to spend tokens from a specific address.
-This skip the need for the user to deal with gas costs.
-
-_Function to spend tokens._
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| from | address | The address to burn tokens from. |
-| amount | uint256 | The amount of tokens to be burned. |
 
 ### burn
 
@@ -88,75 +76,22 @@ _Function to burn tokens._
 | ---- | ---- | ----------- |
 | amount | uint256 | The amount of tokens to be burned. |
 
-### deposit
-
-```solidity
-function deposit(address from, address to, uint256 amount) external
-```
-
-This function allows the owner to deposit tokens from one address to another.
-This skip the need for the user to deal with gas costs.
-
-_Function to deposit tokens._
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| from | address | The address to burn tokens from. |
-| to | address | The address to mint tokens to. |
-| amount | uint256 | The amount of tokens to be transferred. |
-
 ### _transfer
 
 ```solidity
-function _transfer(address, address, uint256) internal pure
+function _transfer(address sender, address recipient, uint256 amount) internal
 ```
 
-This function is overridden to disable all token transfers.
-This function will always revert, effectively disabling transfers.
+This function only allows transfers initiated by addresses with the MINTER_ROLE. All other transfers will be reverted.
 
 _Internal function to transfer tokens._
 
 ### transferFrom
 
 ```solidity
-function transferFrom(address, address, uint256) public pure returns (bool)
+function transferFrom(address from, address to, uint256 amount) public returns (bool)
 ```
 
-This function will always revert, effectively disabling transfers via transferFrom.
+Only addresses with the MINTER_ROLE can call this function to transfer tokens from a given address.
 
-_Override transferFrom to disable transfers via transferFrom._
-
-#### Return Values
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| [0] | bool | Always reverts with "CGAZ: transfers are disabled". |
-
-### _approve
-
-```solidity
-function _approve(address, address, uint256) internal pure
-```
-
-This function is overridden to disable approvals.
-This function will always revert, effectively disabling approvals.
-
-_Internal function to approve spending of tokens._
-
-### allowance
-
-```solidity
-function allowance(address, address) public pure returns (uint256)
-```
-
-This function will always revert, effectively disabling allowance checks.
-
-_Override allowance function to disable checking allowances._
-
-#### Return Values
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| [0] | uint256 | Always reverts with "CGAZ: approvals are disabled". |
+_Override transferFrom to disable transfers via transferFrom except for addresses with the MINTER_ROLE._
